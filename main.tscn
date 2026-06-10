@@ -1,0 +1,250 @@
+[gd_scene format=3 uid="uid://khc2k6ubp00n"]
+
+[ext_resource type="Script" uid="uid://rnbcwprphjmm" path="res://Scripts/main.gd" id="1_5vw27"]
+[ext_resource type="AudioStream" uid="uid://b3ouxnm0v3fvj" path="res://Sounds/Colorful-Flowers(chosic.com).mp3" id="2_272bh"]
+[ext_resource type="Texture2D" uid="uid://b16gwglbx2xfq" path="res://Sprites/Cointsprite.png" id="2_lquwl"]
+[ext_resource type="AudioStream" uid="uid://qprosxf47dnx" path="res://Sounds/Pickup.wav" id="3_1bvp3"]
+[ext_resource type="AudioStream" uid="uid://cacq1vcpqkugp" path="res://Sounds/CANTBUY.wav" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://cddt0baho26ra" path="res://Scripts/MoneyNumber.gd" id="5_5vw27"]
+[ext_resource type="AudioStream" uid="uid://gt58peg87hsn" path="res://Sounds/Upgrade.wav" id="5_7mycd"]
+[ext_resource type="Texture2D" uid="uid://bgpp5cbh7p5bf" path="res://Sprites/Settings Icon 64x64.png" id="7_5vw27"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_272bh"]
+bg_color = Color(0.16862746, 0.18431373, 0.21960784, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5vw27"]
+bg_color = Color(0.16862746, 0.18431373, 0.21960784, 1)
+
+[node name="Main" type="Control" unique_id=1337886515]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5vw27")
+
+[node name="Background" type="ColorRect" parent="." unique_id=609030211]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.13680246, 0.19247209, 0.3017495, 1)
+
+[node name="BGMcolourful-flowers" type="AudioStreamPlayer" parent="Background" unique_id=977886429]
+stream = ExtResource("2_272bh")
+volume_db = -5.0
+autoplay = true
+parameters/looping = true
+
+[node name="GameCentre" type="CenterContainer" parent="." unique_id=101476768]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameButtons" type="VBoxContainer" parent="GameCentre" unique_id=469293114]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="AutoIncomeLevelLabel" type="Label" parent="GameCentre/GameButtons" unique_id=649340426]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Auto Income Level: 0"
+
+[node name="TitleLabel" type="Label" parent="GameCentre/GameButtons" unique_id=1954847591]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.96862745, 0.7882353, 0.28235295, 1)
+theme_override_font_sizes/font_size = 32
+text = "COIN EMPIRE"
+
+[node name="CoinLabel" type="Label" parent="GameCentre/GameButtons" unique_id=180941412]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 28
+text = "Coins: 0"
+
+[node name="IncomeLabel" type="Label" parent="GameCentre/GameButtons" unique_id=618124553]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.654902, 0.7058824, 0.77254903, 1)
+text = "Coins per second: 0"
+
+[node name="OfflineIncomeLabel" type="Label" parent="GameCentre/GameButtons" unique_id=1190573077]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Welcome back!"
+
+[node name="ClickButton" type="Button" parent="GameCentre/GameButtons" unique_id=1584793924]
+custom_minimum_size = Vector2(300, 90)
+layout_mode = 2
+text = "
+"
+icon = ExtResource("2_lquwl")
+
+[node name="AddCoin" type="AudioStreamPlayer" parent="GameCentre/GameButtons/ClickButton" unique_id=739311850]
+stream = ExtResource("3_1bvp3")
+
+[node name="MoneyNumbersOrigin" type="Node2D" parent="GameCentre/GameButtons/ClickButton" unique_id=718963149]
+position = Vector2(-27, -252)
+
+[node name="MoneyNumbersOrigin2" type="Node2D" parent="GameCentre/GameButtons/ClickButton" unique_id=1814180728]
+position = Vector2(-27, -252)
+
+[node name="MoneyNumber" type="Label" parent="GameCentre/GameButtons/ClickButton" unique_id=1717162296]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 28.0
+offset_right = 53.0
+offset_bottom = 51.0
+script = ExtResource("5_5vw27")
+
+[node name="ClickLevelLabel" type="Label" parent="GameCentre/GameButtons" unique_id=1303075766]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Click Power — Level 0"
+
+[node name="ResetButton" type="Button" parent="GameCentre/GameButtons" unique_id=1542502051]
+visible = false
+custom_minimum_size = Vector2(300, 45)
+layout_mode = 2
+text = "RESET PROGRESS"
+
+[node name="Control" type="Control" parent="GameCentre/GameButtons" unique_id=1111434676]
+layout_mode = 2
+
+[node name="Cointsprite" type="Sprite2D" parent="GameCentre/GameButtons" unique_id=1565651702]
+position = Vector2(80, 60)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_lquwl")
+
+[node name="OpenSettingsButton" type="Button" parent="." unique_id=890074643]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -72.0
+offset_right = 72.0
+grow_vertical = 0
+icon = ExtResource("7_5vw27")
+
+[node name="SettingsPanel" type="Panel" parent="." unique_id=736110357]
+visible = false
+layout_mode = 0
+offset_left = 55.0
+offset_top = 170.0
+offset_right = 335.0
+offset_bottom = 470.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_272bh")
+
+[node name="TitleLabel" type="Label" parent="SettingsPanel" unique_id=675039667]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = -130.0
+offset_right = 140.0
+offset_bottom = -90.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "SETTINGS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MuteButton" type="Button" parent="SettingsPanel" unique_id=412168959]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 80.0
+offset_right = 240.0
+offset_bottom = 130.0
+
+[node name="CloseSettingsButton" type="Button" parent="SettingsPanel" unique_id=105202587]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 220.0
+offset_right = 240.0
+offset_bottom = 270.0
+text = "CLOSE"
+
+[node name="SettingsResetButton" type="Button" parent="SettingsPanel" unique_id=1003816623]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 145.0
+offset_right = 240.0
+offset_bottom = 195.0
+text = "RESET PROGRESS"
+
+[node name="IncomeTimer" type="Timer" parent="." unique_id=607106781]
+
+[node name="AutoSaveTimer" type="Timer" parent="." unique_id=1964752280]
+
+[node name="ResetConfirmation" type="ConfirmationDialog" parent="." unique_id=1278067438]
+ok_button_text = "Reset"
+dialog_text = "Reset Progress?
+Are you sure? All progress will be permanently deleted"
+
+[node name="ShopButton" type="Button" parent="." unique_id=980451953]
+modulate = Color(0.18000486, 0.18000486, 0.18000486, 1)
+self_modulate = Color(0.29586652, 0.2958665, 0.2958665, 1)
+layout_mode = 0
+offset_left = 71.0
+offset_top = 568.0
+offset_right = 143.0
+offset_bottom = 640.0
+
+[node name="ShopPanel" type="Panel" parent="." unique_id=1642327612]
+visible = false
+visibility_layer = 513
+layout_mode = 0
+offset_left = 25.0
+offset_top = 53.0
+offset_right = 334.0
+offset_bottom = 559.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5vw27")
+
+[node name="AutoIncomeButton" type="Button" parent="ShopPanel" unique_id=1727696159]
+custom_minimum_size = Vector2(300, 55)
+layout_mode = 0
+offset_left = 5.0
+offset_top = 90.0
+offset_right = 305.0
+offset_bottom = 145.0
+text = "Buy Auto Income - Cost: 50"
+
+[node name="CANTBUY" type="AudioStreamPlayer" parent="ShopPanel/AutoIncomeButton" unique_id=327892606]
+stream = ExtResource("3_h2yge")
+
+[node name="UPGRADE" type="AudioStreamPlayer" parent="ShopPanel/AutoIncomeButton" unique_id=139152348]
+stream = ExtResource("5_7mycd")
+
+[node name="UpgradeButton" type="Button" parent="ShopPanel" unique_id=1720772536]
+custom_minimum_size = Vector2(300, 55)
+layout_mode = 0
+offset_left = 5.0
+offset_top = 10.0
+offset_right = 305.0
+offset_bottom = 65.0
+text = "Upgrade Click Power - Cost: 10"
+
+[node name="CANTBUY" type="AudioStreamPlayer" parent="ShopPanel/UpgradeButton" unique_id=2019728269]
+stream = ExtResource("3_h2yge")
+
+[node name="UPGRADE" type="AudioStreamPlayer" parent="ShopPanel/UpgradeButton" unique_id=1741381831]
+stream = ExtResource("5_7mycd")
+
+[node name="CloseShopButton" type="Button" parent="ShopPanel" unique_id=2124706898]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
